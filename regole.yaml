@@ -1,0 +1,27 @@
+# Regole di calcolo delle provvigioni. Le percentuali sono espresse come decimali (0.05 = 5%).
+
+# Percentuale sull'importo del contratto, per prodotto
+percentuale_prodotto:
+  LUCE: 0.05
+  GAS: 0.04
+  DUAL: 0.07
+  FIBRA: 0.03
+
+# Maggiorazione sul volume mensile valido dell'agente.
+# Si applica lo scaglione più alto raggiunto ("da" incluso), sull'intero volume.
+scaglioni_volume:
+  - da: 0
+    maggiorazione: 0.00
+  - da: 10000
+    maggiorazione: 0.01
+  - da: 25000
+    maggiorazione: 0.02
+
+# Bonus fisso se nel mese l'agente raggiunge il numero minimo di contratti validi
+bonus_obiettivo:
+  contratti_minimi: 15
+  importo: 300
+
+# Un contratto annullato entro N giorni dalla firma (inclusi) perde la provvigione
+storno:
+  giorni: 30
